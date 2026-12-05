@@ -293,7 +293,18 @@ function phrases() {
   view.querySelectorAll("[data-say]").forEach(b => b.onclick = () => speak(b.dataset.say, 0.7));
 }
 
-const PAGES = { home, quiz: quizMenu, chart, phrase: phrases };
+function notes() {
+  const N = window.NOTES || [];
+  view.innerHTML = `<div><div class="eyebrow">읽기 규칙 · 문장 틀 · 표현 · 🔊를 누르면 발음이 나와요</div><h1>정리</h1></div>
+    ${N.map(sec => `<div class="card"><h2>${esc(sec.title)}</h2>
+      ${sec.items.map(it => `<div class="note"><h3>${esc(it.h)} <span class="muted">${it.lesson}강</span></h3>
+        ${it.body ? `<p>${esc(it.body)}</p>` : ""}
+        ${it.ex.map(([j, r, m]) => `<div class="phrase"><div><b>${j}</b><span>${esc(r)} · ${esc(m)}</span></div>${canSpeak ? `<button class="say" data-say="${j}" aria-label="${j} 듣기">${SPK}</button>` : ""}</div>`).join("")}
+      </div>`).join("")}</div>`).join("")}`;
+  view.querySelectorAll("[data-say]").forEach(b => b.onclick = () => speak(b.dataset.say, 0.7));
+}
+
+const PAGES = { home, quiz: quizMenu, chart, phrase: phrases, note: notes };
 function setTab(t) { document.querySelectorAll("nav button").forEach(b => b.toggleAttribute("aria-current", b.dataset.tab === t)); document.querySelectorAll("nav button[aria-current]").forEach(b => b.setAttribute("aria-current", "page")); }
 function go(t) { if (canSpeak) speechSynthesis.cancel(); setTab(t); PAGES[t](); document.querySelector("main").scrollTop = 0; }
 document.querySelectorAll("nav button").forEach(b => b.onclick = () => go(b.dataset.tab));

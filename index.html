@@ -72,6 +72,10 @@ button:focus-visible{outline:2px solid var(--ai);outline-offset:2px}
 .score{font-size:48px;font-weight:700;font-variant-numeric:tabular-nums;margin:0;text-align:center}
 .miss{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
 .miss span{font-family:var(--kana);font-size:22px;padding:4px 10px;border-radius:8px;background:var(--no-soft);color:var(--no)}
+.note{display:flex;flex-direction:column;gap:6px;padding-top:12px;border-top:1px solid var(--grid)}
+.note:first-of-type{border-top:0;padding-top:0}
+.note h3{margin:0;font-size:16px}
+.note p{margin:0;line-height:1.6;font-size:15px}
 /* chart */
 .cells{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
 .cell.multi b{white-space:nowrap;font-size:26px;letter-spacing:-1px}
@@ -88,7 +92,7 @@ button:focus-visible{outline:2px solid var(--ai);outline-offset:2px}
 .say{border:1.5px solid var(--grid);background:var(--sheet);border-radius:50%;width:44px;height:44px;cursor:pointer;flex:none;display:grid;place-items:center}
 .say svg{width:20px;height:20px;fill:var(--ai)}
 /* tab bar */
-nav{display:grid;grid-template-columns:repeat(4,1fr);background:var(--sheet);border-top:1px solid var(--grid);
+nav{display:grid;grid-template-columns:repeat(5,1fr);background:var(--sheet);border-top:1px solid var(--grid);
   padding:6px max(8px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px))}
 nav button{border:0;background:none;padding:6px 0;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--muted);cursor:pointer}
 nav button i{font-style:normal;font-family:var(--kana);font-size:20px;font-weight:700;line-height:1.2}
@@ -103,8 +107,10 @@ nav button[aria-current="page"]{color:var(--ai)}
   <button data-tab="quiz"><i>問</i>퀴즈</button>
   <button data-tab="chart"><i>あ</i>글자표</button>
   <button data-tab="phrase"><i>話</i>표현</button>
+  <button data-tab="note"><i>文</i>정리</button>
 </nav>
 <script src="data.js"></script>
+<script src="notes.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
